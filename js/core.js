@@ -15,11 +15,11 @@ export const fbm = (x, y, z, o = 4) => { let a = 0, k = .5; while (o--) { a += k
 export const ridge = (x, z, o = 5) => { let a = 0, k = .55, p = 1; while (o--) { const r = 1 - Math.abs(n3(x, 5.5, z)) * 1.6, q = Math.max(0, r) ** 2; a += k * q * p; p = clamp(q * 1.4); const t = x * 1.7 + z * 1.15; z = z * 1.7 - x * 1.15 + 9.2; x = t + 4.1; k *= .48; } return a; };
 
 export const SUN = new T.Vector3(-.43, .27, -.9).normalize();
-export const U = { t: { value: 0 }, sun: { value: SUN }, sunC: { value: new T.Color(1, .74, .46) }, sky: { value: null }, tC: { value: null }, tN: { value: null }, dens: { value: .00021 }, cloudY: { value: -999 }, cloudC: { value: new T.Color(.62, .66, .74) }, dusk: { value: 0 } };
+export const U = { t: { value: 0 }, sun: { value: SUN }, sunC: { value: new T.Color(1, .74, .46) }, sky: { value: null }, tC: { value: null }, tN: { value: null }, dens: { value: .00021 }, cloudY: { value: -999 }, cloudC: { value: new T.Color(.62, .66, .74) }, night: { value: 0 }, hero: { value: new T.Vector3() } };
 export const SKYF = `
-uniform sampler2D uSky;uniform vec3 uSun,uSunC;
+uniform sampler2D uSky;uniform vec3 uSun,uSunC;uniform float uNight;
 vec2 skyUV(vec3 d){float a=atan(d.x*-uSun.z+d.z*uSun.x,-(-uSun.x*d.x-uSun.z*d.z));float e=asin(clamp(d.y,-1.,1.))/1.5708;e=e*(.38+.62*max(e,0.));return vec2(.5+a/6.28319,1.-(.5-e*.5)/.53125);}
-vec3 skyL(vec3 d,float l){vec3 v=textureLod(uSky,skyUV(d),l).rgb;v*=v;return v/(1.004-v);}`;
+vec3 skyL(vec3 d,float l){vec3 v=textureLod(uSky,skyUV(d),l).rgb;v*=v;v/=1.004-v;return mix(v,(vec3(.045,.085,.21)*dot(v,vec3(.3,.6,.1))*.8+vec3(.008,.016,.045)),uNight);}`;
 export const HAZE = `
 uniform float uDens,uCloudY;uniform vec3 uCloudC;
 vec3 hazeC(vec3 d){vec3 c=skyL(normalize(vec3(d.x,max(d.y,.0)*.6+.035,d.z)),6.5);float s=max(dot(d,uSun),0.);return min(c,vec3(2.2))*.8+uSunC*(pow(s,6.)*.14+pow(s,40.)*.35);}
@@ -37,7 +37,7 @@ vFW=(modelMatrix*fw).xyz;
 #endif`;
 C.fog_pars_fragment = `#ifdef USE_FOG\nuniform vec3 fogColor;uniform float fogDensity;varying vec3 vFW;${SKYF}${HAZE}\n#endif`;
 C.fog_fragment = '#ifdef USE_FOG\ngl_FragColor.rgb=haze(gl_FragColor.rgb,vFW);\n#endif';
-export const bind = s => Object.assign(s.uniforms, { uSky: U.sky, uSun: U.sun, uSunC: U.sunC, uDens: U.dens, uCloudY: U.cloudY, uCloudC: U.cloudC, uT: U.t, tC: U.tC, tN: U.tN });
+export const bind = s => Object.assign(s.uniforms, { uSky: U.sky, uSun: U.sun, uSunC: U.sunC, uDens: U.dens, uCloudY: U.cloudY, uCloudC: U.cloudC, uT: U.t, tC: U.tC, tN: U.tN, uNight: U.night });
 export function hook(m, key, fn) { m.onBeforeCompile = s => { bind(s); fn && fn(s); }; m.customProgramCacheKey = () => key; return m; }
 export const rep = (s, a, b) => { if (!s.includes(a)) throw Error('shader hook missing: ' + a.slice(0, 60)); return s.replace(a, b); };
 export const LAYERS = `precision highp sampler2DArray;uniform sampler2DArray tC,tN;uniform float uT;
