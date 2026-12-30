@@ -1,15 +1,15 @@
 # Saltwind Run
 
-A two-minute 3D dragon race for the browser. You are Iven, a mail courier riding Marrow through a red canyon, an ice pass and a sea of clouds. Three other couriers want to reach the last post first.
+A two-minute 3D dragon flight for the browser. You are Iven, a mail courier riding Marrow through a red canyon, an ice pass and a sea of clouds. Outfly the dark alone in **The Hollow Night**, or race three other couriers by daylight.
 
 **Play it here: [tinytrex02.github.io/saltwind-run](https://tinytrex02.github.io/saltwind-run/)** (computer or phone, nothing to install)
 
-![Marrow flying down a river canyon towards a rock arch, with a rival dragon on the left and a hoop of lanterns ahead](docs/screenshot.jpg)
+![Marrow gliding over moonlit clouds under northern lights while a giant glowing creature rises overhead and a beam marks the next lightning strike](docs/screenshot.jpg)
 
 | | |
 | --- | --- |
-| ![Marrow banking towards a blue ice arch in falling snow, with two rivals close by](docs/ice-pass.jpg) **Ice pass.** Frozen arches and pillars. | ![Marrow and a rival flying over clouds, with rock spires and snowy mountains ahead](docs/cloud-sea.jpg) **Sea of clouds.** Weave between the spires. |
-| ![Marrow approaching two stone towers joined by a line of flags and lanterns](docs/last-post.jpg) **The last post.** Fly between the towers to finish. | ![Title screen with Iven riding Marrow beside the canyon wall](docs/title.jpg) **Title screen.** Iven and Marrow up close. |
+| ![A purple storm with a black eye filling the canyon behind Marrow](docs/the-hollow.jpg) **The Hollow.** It follows you the whole way. | ![Marrow beating its wings between canyon walls, with wind streaks and glowing crystals rushing past](docs/wing-beat.jpg) **Wing beat.** Outrun it. |
+| ![Marrow flying down a sunlit river canyon towards a rock arch, with a rival on the left](docs/race.jpg) **Courier race.** Three rivals, first to the last post. | ![Marrow banking towards a blue ice arch in falling snow, with two rivals close by](docs/ice-pass.jpg) **Ice pass.** Frozen arches and pillars. |
 
 ## Controls
 
@@ -18,18 +18,23 @@ A two-minute 3D dragon race for the browser. You are Iven, a mail courier riding
 | Steer, climb, sink | Arrows or WASD | Drag |
 | Strong wing beat | Space | Beat |
 | Fold wings and dive | Shift | Dive |
+| Roll out of danger | Q or E | Roll |
 | Pause | P or Esc | Pause |
 | Restart | R | Pause, then Start again |
 | Sound | M | Sound button on the title screen |
 
 ## How it works
 
-- **Lanterns:** fly through the 26 hoops to refill your wing strength and gain speed.
+- **The Hollow Night:** a solo run against the clock. You have three lights and lose one with each hit. Lose all three, or let the Hollow reach you, and the run ends.
+- **Dangers:** rocks fall into your path, and a violet beam shows where lightning will strike. Falling rocks appear in the race too.
+- **Rolling:** nothing can hit you during a roll, but it costs wing strength.
+- **Close calls:** passing near rock without touching it gives back wing strength.
+- **Lanterns:** fly through the 26 hoops to refill your wing strength and gain speed. At night, five in a row bring back a lost light.
 - **Wing beats:** each one costs wing strength and gives a burst of speed. Strength comes back slowly.
 - **Diving:** folding your wings is faster, but you sink and turn less sharply.
 - **Skimming:** flying low over the river refills wing strength sooner.
 - **Rock:** hitting it costs speed and wing strength.
-- **Graphics:** auto, high, medium, low or lowest, from the title screen. Your choice and best time are saved in the browser.
+- **Graphics:** auto, high, medium, low or lowest, from the title screen. Your choice and best times are saved in the browser.
 
 ## Run locally
 
@@ -51,6 +56,7 @@ Then open http://localhost:8123. It needs a server, so opening `index.html` dire
 | `js/main.js` | Loading, flight, race rules, camera and input |
 | `js/world.js` | Course, terrain, arches, river, clouds and hoops |
 | `js/drake.js` | Dragon and rider: surface, animation and scarf |
+| `js/magic.js` | Wind, night lights, the Hollow, rocks, lightning and the giant |
 | `js/core.js` | Shared maths, haze, and the rock, snow and ice shader |
 | `js/post.js` | Contact shading, light shafts, bloom and film look |
 | `js/audio.js` | Synthesised sound and music |
