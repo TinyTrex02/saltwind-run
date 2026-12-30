@@ -2,19 +2,9 @@
 
 A two-minute 3D dragon race for the browser. You are Iven, a mail courier riding Marrow through a red canyon, an ice pass and a sea of clouds. Three other couriers want to reach the last post first.
 
+**Play it here: [tinytrex02.github.io/saltwind-run](https://tinytrex02.github.io/saltwind-run/)** (computer or phone, nothing to install)
+
 ![Marrow flying down a river canyon towards a rock arch, with a rival dragon on the left and a hoop of lanterns ahead](docs/screenshot.jpg)
-
-## Run locally
-
-The game is static files with no build step. You need Python 3 and a current browser. From the project folder:
-
-```sh
-python3 -m http.server 8123
-```
-
-Then open http://localhost:8123. It needs a server, so opening `index.html` directly will not work.
-
-## Pictures
 
 | | |
 | --- | --- |
@@ -40,6 +30,18 @@ Then open http://localhost:8123. It needs a server, so opening `index.html` dire
 - **Skimming:** flying low over the river refills wing strength sooner.
 - **Rock:** hitting it costs speed and wing strength.
 - **Graphics:** auto, high, medium, low or lowest, from the title screen. Your choice and best time are saved in the browser.
+
+## Run locally
+
+The game is static files with no build step. You need Python 3 and a current browser.
+
+```sh
+git clone https://github.com/TinyTrex02/saltwind-run.git
+cd saltwind-run
+python3 -m http.server 8123
+```
+
+Then open http://localhost:8123. It needs a server, so opening `index.html` directly will not work.
 
 ## Code
 
