@@ -27,7 +27,7 @@ A two-minute 3D dragon flight for the browser. You are Iven, a mail courier ridi
 
 - **The Hollow Night:** a solo run against the clock. You have three lights and lose one with each hit. Lose all three, or let the Hollow reach you, and the run ends.
 - **Dangers:** rocks fall into your path, and a violet beam shows where lightning will strike. Falling rocks appear in the race too.
-- **Rolling:** nothing can hit you during a roll, but it costs wing strength.
+- **Rolling:** rock and lightning cannot hurt you during a roll, but it costs wing strength. The Hollow can still catch you.
 - **Close calls:** passing near rock without touching it gives back wing strength.
 - **Lanterns:** fly through the 26 hoops to refill your wing strength and gain speed. At night, five in a row bring back a lost light.
 - **Wing beats:** each one costs wing strength and gives a burst of speed. Strength comes back slowly.
