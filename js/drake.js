@@ -1,11 +1,12 @@
 // Marrow and Iven: skin, wing beat, neck and tail follow-through, and the loose end of the scarf.
 import { T, U, SUN, clamp, lerp, damp, hook, rep, LAYERS } from './core.js';
-let G, HEAD;
-export async function loadDrake() {
-  const [h, b] = await Promise.all([fetch('assets/drake.json').then(r => r.json()), fetch('assets/drake.bin').then(r => r.arrayBuffer())]); HEAD = h; G = new T.BufferGeometry(); const n = h.nv, at = (A, k, w) => new A(b, h[k], n * w);
+const M = {}, TIP = { drake: [5.15, -.33, 1.65], vesper: [5.85, -.21, 3.45] };
+export const loadDrake = name => M[name] ||= fetchDrake(name);
+async function fetchDrake(name) {
+  const [h, b] = await Promise.all([fetch(`assets/${name}.json`).then(r => r.json()), fetch(`assets/${name}.bin`).then(r => r.arrayBuffer())]); const G = new T.BufferGeometry(); const n = h.nv, at = (A, k, w) => new A(b, h[k], n * w);
   const c = at(Uint8Array, 'color', 4), cf = new Float32Array(n * 3); for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) cf[i * 3 + k] = (c[i * 4 + k] / 255) ** 2;
   G.setAttribute('position', new T.BufferAttribute(at(Float32Array, 'position', 3), 3)); G.setAttribute('uv', new T.BufferAttribute(at(Float32Array, 'uv', 2), 2)); G.setAttribute('normal', new T.InterleavedBufferAttribute(new T.InterleavedBuffer(at(Int8Array, 'normal', 4), 4), 3, 0, true));
-  G.setAttribute('color', new T.BufferAttribute(cf, 3)); G.setAttribute('aM', new T.BufferAttribute(at(Float32Array, 'aM', 4), 4)); G.setAttribute('skinIndex', new T.BufferAttribute(at(Uint8Array, 'skinIndex', 4), 4)); G.setAttribute('skinWeight', new T.BufferAttribute(at(Uint8Array, 'skinWeight', 4), 4, true)); G.setIndex(new T.BufferAttribute(new Uint32Array(b, h.index, h.ni), 1));
+  G.setAttribute('color', new T.BufferAttribute(cf, 3)); G.setAttribute('aM', new T.BufferAttribute(at(Float32Array, 'aM', 4), 4)); G.setAttribute('skinIndex', new T.BufferAttribute(at(Uint8Array, 'skinIndex', 4), 4)); G.setAttribute('skinWeight', new T.BufferAttribute(at(Uint8Array, 'skinWeight', 4), 4, true)); G.setIndex(new T.BufferAttribute(new Uint32Array(b, h.index, h.ni), 1)); return { G, HEAD: h, tip: TIP[name], glow: name === 'vesper' ? [.015, .8] : [.22, 1.25] };
 }
 function skin(tint, lit, glow) {
   return hook(new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 1 }), 'drake', s => {
@@ -29,7 +30,8 @@ else if(kd<2.5){float x=vT.x*2.-1.,e=1.-abs(x);float bb=sin((vT.y*46.+abs(x)*13.
 }
 const E = new T.Euler(0, 0, 0, 'YXZ'), v1 = new T.Vector3(), v2 = new T.Vector3();
 export class Drake {
-  constructor(scene, tint, hero) {
+  constructor(scene, model, tint, hero) {
+    const { G, HEAD } = model; this.tip = model.tip; this.shine = model.glow;
     this.root = new T.Group(); this.B = {}; const list = HEAD.bones.map(b => { const o = new T.Bone(), p = b.parent < 0 ? [0, 0, 0] : HEAD.bones[b.parent].pos; o.position.set(b.pos[0] - p[0], b.pos[1] - p[1], b.pos[2] - p[2]); this.B[b.name] = o; return o; }); HEAD.bones.forEach((b, i) => { if (b.parent >= 0) list[b.parent].add(list[i]); });
     this.lit = { value: 1 }; this.glow = { value: new T.Vector2(.2, 0) }; this.look = 0; this.lookT = 7; this.mesh = new T.SkinnedMesh(G, skin(new T.Matrix3().set(...(tint || [1, 0, 0, 0, 1, 0, 0, 0, 1])), this.lit, this.glow)); this.mesh.add(list[0]); this.mesh.updateMatrixWorld(true); this.mesh.bind(new T.Skeleton(list)); this.mesh.frustumCulled = false; this.mesh.castShadow = !!hero; this.mesh.receiveShadow = true; this.root.add(this.mesh); scene.add(this.root);
     this.ph = Math.random() * 6; this.amp = .6; this.tuck = 0; this.t = 0; this.beat = false; this.bend = Array(9).fill(0); this.dip = Array(9).fill(0); this.hit = 0;

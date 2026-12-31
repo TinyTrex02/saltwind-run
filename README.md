@@ -1,15 +1,15 @@
-# Saltwind Run
+# Eragon's Edge
 
-A two-minute 3D dragon flight for the browser. You are Iven, a mail courier riding Marrow through a red canyon, an ice pass and a sea of clouds. Outfly the dark alone in **The Hollow Night**, or race three other couriers by daylight.
+A two-minute 3D dragon flight for the browser. You are Iven, a mail courier. In **Skyfall** you climb through a thunderstorm, hang above the clouds for a moment, then fold your wings and drop back to the sea. You can also outfly the dark in **The Hollow Night**, or race three couriers by daylight.
 
 **Play it here: [tinytrex02.github.io/saltwind-run](https://tinytrex02.github.io/saltwind-run/)** (computer or phone, nothing to install)
 
-![Marrow gliding over moonlit clouds under northern lights while a giant glowing creature rises overhead and a beam marks the next lightning strike](docs/screenshot.jpg)
+![Iven riding Vesper, a black dragon with glowing spots, over moonlit clouds while a giant creature rises ahead](docs/screenshot.jpg)
 
 | | |
 | --- | --- |
-| ![A purple storm with a black eye filling the canyon behind Marrow](docs/the-hollow.jpg) **The Hollow.** It follows you the whole way. | ![Marrow beating its wings between canyon walls, with wind streaks and glowing crystals rushing past](docs/wing-beat.jpg) **Wing beat.** Outrun it. |
-| ![Marrow flying down a sunlit river canyon towards a rock arch, with a rival on the left](docs/race.jpg) **Courier race.** Three rivals, first to the last post. | ![Marrow banking towards a blue ice arch in falling snow, with two rivals close by](docs/ice-pass.jpg) **Ice pass.** Frozen arches and pillars. |
+| ![Lightning striking the sea beside Vesper, with rock towers and floating islands ahead](docs/lightning.jpg) **Storm.** A faint crackle shows where the next bolt will land. | ![Vesper flying between floating islands with waterfalls above a glowing sea](docs/islands.jpg) **Floating islands.** The last calm before the climb. |
+| ![A purple storm with a black eye filling the canyon behind Marrow](docs/the-hollow.jpg) **The Hollow.** It follows you the whole way. | ![Marrow flying down a sunlit river canyon towards a rock arch, with a rival on the left](docs/race.jpg) **Courier race.** Three rivals, first to the last post. |
 
 ## Controls
 
@@ -25,16 +25,19 @@ A two-minute 3D dragon flight for the browser. You are Iven, a mail courier ridi
 
 ## How it works
 
-- **The Hollow Night:** a solo run against the clock. You have three lights and lose one with each hit. Lose all three, or let the Hollow reach you, and the run ends.
-- **Dangers:** rocks fall into your path, and a violet beam shows where lightning will strike. Falling rocks appear in the race too.
+- **Skyfall:** a solo run against the clock over open sea, past floating islands, up through a storm and back down. Climbing slows you and diving speeds you up.
+- **The Hollow Night:** a solo run through the canyon with the Hollow behind you. If it reaches you, the run ends.
+- **Lights:** you have three in both solo modes and lose one with each hit. Lose all three and the run ends.
+- **Dragons:** fly Vesper or Marrow. They look different and handle the same.
+- **Dangers:** rocks fall into your path, and a faint crackling line shows where lightning will strike. Falling rocks appear in the race too.
 - **Rolling:** rock and lightning cannot hurt you during a roll, but it costs wing strength. The Hollow can still catch you.
 - **Close calls:** passing near rock without touching it gives back wing strength.
-- **Lanterns:** fly through the 26 hoops to refill your wing strength and gain speed. At night, five in a row bring back a lost light.
+- **Lanterns:** fly through the hoops to refill your wing strength and gain speed. In the solo modes, five in a row bring back a lost light.
 - **Wing beats:** each one costs wing strength and gives a burst of speed. Strength comes back slowly.
 - **Diving:** folding your wings is faster, but you sink and turn less sharply.
-- **Skimming:** flying low over the river refills wing strength sooner.
+- **Skimming:** flying low over water refills wing strength sooner.
 - **Rock:** hitting it costs speed and wing strength.
-- **Graphics:** auto, high, medium, low or lowest, from the title screen. Your choice and best times are saved in the browser.
+- **Graphics:** auto, high, medium, low or lowest, from the title screen. Auto lowers the detail if the game runs slowly. Your choice and best times are saved in the browser.
 
 ## Run locally
 
@@ -54,15 +57,17 @@ Then open http://localhost:8123. It needs a server, so opening `index.html` dire
 | --- | --- |
 | `index.html` | Page, menus, HUD and styles |
 | `js/main.js` | Loading, flight, race rules, camera and input |
-| `js/world.js` | Course, terrain, arches, river, clouds and hoops |
-| `js/drake.js` | Dragon and rider: surface, animation and scarf |
-| `js/magic.js` | Wind, night lights, the Hollow, rocks, lightning and the giant |
+| `js/world.js` | Canyon course, terrain, river, and the shared rock, cloud and hoop builders |
+| `js/sky.js` | Skyfall: flight path, sea, floating islands and storm |
+| `js/storm.js` | Lightning bolts, shockwaves and sparks |
+| `js/drake.js` | Dragons and rider: surface, animation and scarf |
+| `js/magic.js` | Wind, night lights, the Hollow, falling rocks, strike timing and the giant |
 | `js/core.js` | Shared maths, haze, and the rock, snow and ice shader |
 | `js/post.js` | Contact shading, light shafts, bloom and film look |
 | `js/audio.js` | Synthesised sound and music |
-| `assets/` | Packed textures and the dragon model |
+| `assets/` | Packed textures and the two dragon models |
 | `tools/` | Scripts that rebuild `assets/` |
-| `vendor/` | Three.js r188 |
+| `vendor/` | Three.js r188 and the Lightning-VFX licence |
 
 To rebuild the assets you need Python with NumPy and Pillow, FFmpeg, and Blender 5:
 
@@ -71,8 +76,9 @@ mkdir -p raw
 python3 tools/fetch.py
 python3 tools/pack.py
 blender -b --python tools/sculpt.py
+blender -b --python tools/sculpt.py -- vesper
 ```
 
 ## Credits
 
-Built with [Three.js](https://threejs.org) (MIT). The rock, snow, sand, leather and cloth scans and the sky come from [Poly Haven](https://polyhaven.com) (CC0). The dragon, rider, course and sound were made for this game.
+Built with [Three.js](https://threejs.org) (MIT). The rock, snow, sand, leather and cloth scans and the sky come from [Poly Haven](https://polyhaven.com) (CC0). The lightning is based on the approach in [Lightning-VFX](https://github.com/SahilK-027/Lightning-VFX) by Sahil K (MIT). The dragons, rider, courses and sound were made for this game.
