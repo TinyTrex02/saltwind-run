@@ -15,14 +15,14 @@ export const fbm = (x, y, z, o = 4) => { let a = 0, k = .5; while (o--) { a += k
 export const ridge = (x, z, o = 5) => { let a = 0, k = .55, p = 1; while (o--) { const r = 1 - Math.abs(n3(x, 5.5, z)) * 1.6, q = Math.max(0, r) ** 2; a += k * q * p; p = clamp(q * 1.4); const t = x * 1.7 + z * 1.15; z = z * 1.7 - x * 1.15 + 9.2; x = t + 4.1; k *= .48; } return a; };
 
 export const SUN = new T.Vector3(-.43, .27, -.9).normalize();
-export const U = { t: { value: 0 }, sun: { value: SUN }, sunC: { value: new T.Color(1, .74, .46) }, sky: { value: null }, tC: { value: null }, tN: { value: null }, dens: { value: .00021 }, cloudY: { value: -999 }, cloudC: { value: new T.Color(.62, .66, .74) }, night: { value: 0 }, hero: { value: new T.Vector3() }, veil: { value: 0 }, veilC: { value: new T.Color(.03, .045, .085) }, vh: { value: 800 }, flash: { value: new T.Vector4() } };
+export const U = { t: { value: 0 }, sun: { value: SUN }, sunC: { value: new T.Color(1, .74, .46) }, sky: { value: null }, tC: { value: null }, tN: { value: null }, dens: { value: .00021 }, cloudY: { value: -999 }, cloudC: { value: new T.Color(.62, .66, .74) }, night: { value: 0 }, hero: { value: new T.Vector3() }, hazeT: { value: new T.Color(0, 0, 0) }, veil: { value: 0 }, veilC: { value: new T.Color(.03, .045, .085) }, vh: { value: 800 }, flash: { value: new T.Vector4() } };
 export const SKYF = `
 uniform sampler2D uSky;uniform vec3 uSun,uSunC;uniform float uNight;
 vec2 skyUV(vec3 d){float a=atan(d.x*-uSun.z+d.z*uSun.x,-(-uSun.x*d.x-uSun.z*d.z));float e=asin(clamp(d.y,-1.,1.))/1.5708;e=e*(.38+.62*max(e,0.));return vec2(.5+a/6.28319,1.-(.5-e*.5)/.53125);}
 vec3 skyL(vec3 d,float l){vec3 v=textureLod(uSky,skyUV(d),l).rgb;v*=v;v/=1.004-v;return mix(v,(vec3(.045,.085,.21)*dot(v,vec3(.3,.6,.1))*.8+vec3(.008,.016,.045)),uNight);}`;
 export const HAZE = `
-uniform float uDens,uCloudY,uVeil;uniform vec3 uCloudC,uVeilC;
-vec3 hazeC(vec3 d){vec3 c=skyL(normalize(vec3(d.x,max(d.y,.0)*.6+.035,d.z)),6.5);float s=max(dot(d,uSun),0.);return mix(min(c,vec3(2.2))*.8+uSunC*(pow(s,6.)*.14+pow(s,40.)*.35),uVeilC,uVeil);}
+uniform float uDens,uCloudY,uVeil;uniform vec3 uCloudC,uVeilC,uHazeT;
+vec3 hazeC(vec3 d){vec3 c=skyL(normalize(vec3(d.x,max(d.y,.0)*.6+.035,d.z)),6.5);float s=max(dot(d,uSun),0.);return mix(min(c,vec3(2.2))*.8+uSunC*(pow(s,6.)*.14+pow(s,40.)*.35)+uHazeT,uVeilC,uVeil);}
 vec3 haze(vec3 c,vec3 w){vec3 v=w-cameraPosition;float L=length(v);v/=L;
 float my=max(0.,(w.y+cameraPosition.y)*.5);float f=1.-exp(-L*uDens*(.55+1.3*exp(-my*.006)));f=max(min(f,.97),1.-exp(-L*L*uVeil*.0011));vec3 h=hazeC(v);c=mix(c,h,f);
 float a=w.y-uCloudY;float k=1.-smoothstep(-16.,34.,a+sin(w.x*.05+w.z*.031)*7.+sin(w.z*.083)*4.);return mix(c,mix(uCloudC,h,.45+f*.5),k*step(-900.,uCloudY));}`;
@@ -37,7 +37,7 @@ vFW=(modelMatrix*fw).xyz;
 #endif`;
 C.fog_pars_fragment = `#ifdef USE_FOG\nuniform vec3 fogColor;uniform float fogDensity;varying vec3 vFW;${SKYF}${HAZE}\n#endif`;
 C.fog_fragment = '#ifdef USE_FOG\ngl_FragColor.rgb=haze(gl_FragColor.rgb,vFW);\n#endif';
-export const bind = s => Object.assign(s.uniforms, { uSky: U.sky, uSun: U.sun, uSunC: U.sunC, uDens: U.dens, uCloudY: U.cloudY, uCloudC: U.cloudC, uVeil: U.veil, uVeilC: U.veilC, uT: U.t, tC: U.tC, tN: U.tN, uNight: U.night });
+export const bind = s => Object.assign(s.uniforms, { uSky: U.sky, uSun: U.sun, uSunC: U.sunC, uDens: U.dens, uCloudY: U.cloudY, uCloudC: U.cloudC, uVeil: U.veil, uVeilC: U.veilC, uHazeT: U.hazeT, uT: U.t, tC: U.tC, tN: U.tN, uNight: U.night });
 export function hook(m, key, fn) { m.onBeforeCompile = s => { bind(s); fn && fn(s); }; m.customProgramCacheKey = () => key; return m; }
 export const rep = (s, a, b) => { if (!s.includes(a)) throw Error('shader hook missing: ' + a.slice(0, 60)); return s.replace(a, b); };
 export const LAYERS = `precision highp sampler2DArray;uniform sampler2DArray tC,tN;uniform float uT;
