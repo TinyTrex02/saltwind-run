@@ -75,4 +75,4 @@ blender -b --python tools/sculpt.py
 
 ## Credits
 
-Built with [Three.js](https://threejs.org) (MIT). The rock, snow, sand, leather and cloth scans and the sky come from [Poly Haven](https://polyhaven.com) (CC0). The dragon, rider, course and sound were made for this game. The low sun and chase camera were inspired by [Down the Wall](https://anstap-ride.pages.dev).
+Built with [Three.js](https://threejs.org) (MIT). The rock, snow, sand, leather and cloth scans and the sky come from [Poly Haven](https://polyhaven.com) (CC0). The dragon, rider, course and sound were made for this game.
