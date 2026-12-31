@@ -1,4 +1,4 @@
-// Saltwind Run: loading, flight, race rules, camera, HUD.
+// Eragon's Edge: loading, flight, race rules, camera, HUD.
 import { T, U, SUN, SKYF, clamp, lerp, damp, ss, n3, bind } from './core.js';
 import { build, tr, at, place, heading, slope, room, sunAtS, useTrack, LEN, CLOUD } from './world.js';
 import { buildSky } from './sky.js';

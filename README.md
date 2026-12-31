@@ -1,4 +1,4 @@
-# Saltwind Run
+# Eragon's Edge
 
 A two-minute 3D dragon flight for the browser. You are Iven, a mail courier. In **Skyfall** you climb through a thunderstorm, hang above the clouds for a moment, then fold your wings and drop back to the sea. You can also outfly the dark in **The Hollow Night**, or race three couriers by daylight.
 

@@ -1,4 +1,4 @@
-// The Saltwind Run: red canyon, ice pass, sea of clouds. Everything is grown from one flight line.
+// Eragon's Edge: red canyon, ice pass, sea of clouds. Everything is grown from one flight line.
 import { T, U, SUN, clamp, lerp, ss, rng, n3, fbm, ridge, hook, bind, rep, rockMat, rockU, LAYERS, SKYF, HAZE } from './core.js';
 export const DS = 4; export let N = 1960, LEN = 7560, CLOUD = 296;
 const key = (K, s) => { let i = 0; while (i < K.length - 2 && s > K[i + 1][0]) i++; return lerp(K[i][1], K[i + 1][1], ss(K[i][0], K[i + 1][0], s)); };
